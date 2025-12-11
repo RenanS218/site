@@ -162,6 +162,37 @@ header nav ul li a {
     background-color: #005bb5;
 }
 
+/* NOVO: Botão Secundário */
+.botao-secundario {
+    padding: 15px 25px;
+    background-color: transparent;
+    color: #0073e6;
+    border: 2px solid #0073e6;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.botao-secundario:hover {
+    background-color: #0073e6;
+    color: white;
+}
+
+/* NOVO: Seção Destaque (Fundo Escuro) */
+.secao-destaque {
+    padding: 50px 20px;
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    border-top: 5px solid #0073e6;
+}
+
+.secao-destaque h2 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
 /* Rodapé */
 footer {
     text-align: center;
@@ -183,5 +214,62 @@ footer {
 
     .imoveis-grid {
         grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    header nav ul {
+        flex-direction: column;
+        margin-top: 10px;
+    }
+
+    .imoveis-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* NOVO MEDIA QUERY 1: Celulares Pequenos (max-width: 480px) */
+@media (max-width: 480px) {
+    /* Diminui o padding geral para telas muito pequenas */
+    .imoveis, .sobre, .contato, header, footer {
+        padding: 20px 15px;
+    }
+    
+    /* Reduz o tamanho da fonte do banner */
+    .banner h1 {
+        font-size: 2rem;
+    }
+    .banner p {
+        font-size: 1rem;
+    }
+    
+    /* Reduz o espaçamento entre os itens do formulário */
+    .contato form {
+        gap: 10px;
+    }
+}
+
+/* NOVO MEDIA QUERY 2: Desktops Grandes (min-width: 1200px) */
+@media (min-width: 1200px) {
+    /* Centraliza e limita o conteúdo principal em telas largas */
+    .imoveis, .sobre, .contato {
+        max-width: 1200px; /* Limite máximo da largura do conteúdo */
+        margin: 0 auto; /* Centraliza o bloco */
+    }
+    
+    /* Aumenta o número de colunas na grade de imóveis para telas grandes */
+    .imoveis-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+    }
+    
+    /* Aumenta o tamanho da fonte para melhor leitura em monitores grandes */
+    body {
+        font-size: 1.1rem;
     }
 }
